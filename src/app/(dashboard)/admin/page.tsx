@@ -499,7 +499,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
 
   useEffect(() => {
     fetchClients();
-  }, [clients]);
+  }, []);
 
   const filteredClients = clients.filter((c) =>
     c.name.toLowerCase().includes(search.toLowerCase()),
