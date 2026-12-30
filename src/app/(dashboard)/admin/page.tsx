@@ -18,10 +18,12 @@ import {
   BarChart2, // Novo ícone para o ranking
   DollarSign, // Ícone para total de entradas
 } from "lucide-react";
+import { API_URL } from "@/data/projectData";
 //import { Progress } from "@/components/ui/progress";
 
 // --- Dados de Progresso do Plano (Dados estáticos) ---
 // Estes dados definem o número total de etapas e as mensagens para cada plano.
+
 const planProgressMap = {
   Básico: {
     totalSteps: 5,
@@ -435,7 +437,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
   async function fetchClients() {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:3333/clients");
+      const res = await fetch(`${API_URL}/clients`);
       if (!res.ok) throw new Error("Failed to fetch clients.");
       const data: ClientData[] = await res.json();
       // Para garantir que o campo progressMessages exista para todos os clientes
@@ -462,7 +464,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
       `Tentando atualizar o progresso para o cliente ${id} com o novo progresso: ${newProgress}`,
     );
     try {
-      const res = await fetch(`http://localhost:3333/clients/${id}/progress`, {
+      const res = await fetch(`${API_URL}/clients/${id}/progress`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -688,7 +690,7 @@ const ClientProgressPage = ({
     async function fetchClient() {
       try {
         setLoading(true);
-        const res = await fetch(`http://localhost:3333/clients/${clientId}`);
+        const res = await fetch(`${API_URL}/clients/${clientId}`);
         if (!res.ok) throw new Error("Failed to fetch client data.");
         const data: ClientData = await res.json();
         setClient(data);
