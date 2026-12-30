@@ -174,12 +174,12 @@ export default function PlansPage() {
                   Chat Dúvidas
                 </button>
               </div>
-              {/*  {showChat && selectedPlanId && (
+              {showChat && selectedPlanId && (
                 <ChatAssistAny
                   selectedPlan={plan.id} // Passa APENAS o ID do plano selecionado
                   onClose={() => setShowChat(false)}
                 />
-              )} */}
+              )}
             </div>
           ))}
         </div>

@@ -18,7 +18,7 @@ import {
   BarChart2, // Novo ícone para o ranking
   DollarSign, // Ícone para total de entradas
 } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
+//import { Progress } from "@/components/ui/progress";
 
 // --- Dados de Progresso do Plano (Dados estáticos) ---
 // Estes dados definem o número total de etapas e as mensagens para cada plano.
@@ -497,7 +497,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
 
   useEffect(() => {
     fetchClients();
-  }, []);
+  }, [clients]);
 
   const filteredClients = clients.filter((c) =>
     c.name.toLowerCase().includes(search.toLowerCase()),
