@@ -169,10 +169,10 @@ const AdminProgressModal = ({
   const plan = planProgressMap[client.planName as PlaName];
   // Adiciona estados para guardar o progresso e a mensagem selecionados
   const [selectedProgress, setSelectedProgress] = useState(
-    client.currentProgress
+    client.currentProgress,
   );
   const [selectedMessage, setSelectedMessage] = useState(
-    plan ? plan.messages[client.currentProgress - 1] : ""
+    plan ? plan.messages[client.currentProgress - 1] : "",
   );
 
   // Se o plano não for encontrado, exibe uma mensagem de erro mais clara
@@ -203,8 +203,6 @@ const AdminProgressModal = ({
     onUpdateProgress(client.id, selectedProgress, selectedMessage);
     onClose();
   };
-
-  useEffect(() => {}, []);
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
@@ -267,8 +265,8 @@ const AdminProgressModal = ({
                       isSelected
                         ? "bg-blue-600"
                         : isCompleted
-                        ? "bg-green-600 hover:bg-green-700"
-                        : "bg-slate-600 hover:bg-slate-500"
+                          ? "bg-green-600 hover:bg-green-700"
+                          : "bg-slate-600 hover:bg-slate-500"
                     }`}
                   >
                     <div className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center border-2 border-current">
@@ -392,25 +390,25 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
       // Ordena os clientes por data de criação para encontrar a mais recente
       const sortedClients = [...clientList].sort(
         (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       );
 
       const mostRecentClient = sortedClients[0];
       lastRegistration = new Date(
-        mostRecentClient.createdAt
+        mostRecentClient.createdAt,
       ).toLocaleDateString("pt-BR");
 
       // Calcula os cadastros do dia mais recente
       const today = new Date().toLocaleDateString("pt-BR");
       const dailyCount = sortedClients.filter(
-        (c) => new Date(c.createdAt).toLocaleDateString("pt-BR") === today
+        (c) => new Date(c.createdAt).toLocaleDateString("pt-BR") === today,
       ).length;
       dailyRegistrations = dailyCount;
     }
 
     const totalPrices = clientList.reduce(
       (sum, client) => sum + client.planPrice,
-      0
+      0,
     );
 
     // Lógica para calcular o ranking dos planos
@@ -458,10 +456,10 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
   async function updateClientProgress(
     id: string,
     newProgress: number,
-    progressMessage: string
+    progressMessage: string,
   ) {
     console.log(
-      `Tentando atualizar o progresso para o cliente ${id} com o novo progresso: ${newProgress}`
+      `Tentando atualizar o progresso para o cliente ${id} com o novo progresso: ${newProgress}`,
     );
     try {
       const res = await fetch(`http://localhost:3333/clients/${id}/progress`, {
@@ -476,7 +474,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
       if (!res.ok) {
         const errorBody = await res.json().catch(() => null);
         console.error(
-          `Falha ao atualizar o progresso. Status: ${res.status}, Status Text: ${res.statusText}`
+          `Falha ao atualizar o progresso. Status: ${res.status}, Status Text: ${res.statusText}`,
         );
         if (errorBody) {
           console.error("Corpo do erro:", errorBody);
@@ -486,7 +484,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
 
       const updatedClient = (await res.json()) as ClientData;
       setClients((prev) =>
-        prev.map((c) => (c.id === updatedClient.id ? updatedClient : c))
+        prev.map((c) => (c.id === updatedClient.id ? updatedClient : c)),
       );
       if (selectedClient && selectedClient.id === updatedClient.id) {
         setSelectedClient(updatedClient);
@@ -502,7 +500,7 @@ function ClientsPage({}: { onNavigateToClient: (id: string) => void }) {
   }, []);
 
   const filteredClients = clients.filter((c) =>
-    c.name.toLowerCase().includes(search.toLowerCase())
+    c.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   const formatDate = (dateString: string) => {
@@ -753,7 +751,7 @@ const ClientProgressPage = ({
   }
 
   const progressPercentage = Math.round(
-    (client.currentProgress / plan.totalSteps) * 100
+    (client.currentProgress / plan.totalSteps) * 100,
   );
 
   return (
