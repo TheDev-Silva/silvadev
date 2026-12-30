@@ -23,7 +23,7 @@ export default function Tecnologias({ tecnologyItem }: TecnologiasProp) {
       <div className='flex w-full flex-col md:w-full md:h-[100vw] items-center justify-between md:flex relative bg-slate-950' >
          {/* Contêiner flexível para scroll infinito */}
 
-         <div className='flex-wrap w-full '>
+         <div className='flex-wrap w-full'>
             <h1 className="md:text-3xl text-2xl text-white font-mono font-bold pt-10 text-center uppercase" style={{ marginBottom: 50 }}>Explorando tecnologias e as dominando</h1>
 
             <p className='text-white font-mono italic'>
@@ -31,25 +31,31 @@ export default function Tecnologias({ tecnologyItem }: TecnologiasProp) {
                <span className='text-xl'>&quot;</span>
 
             </p>
-            <div className='text-white font-mono md:text-lg text-base md:p-5 p-8 mt-5 shadow-lg shadow-white' style={{ borderBottomWidth: 2, borderLeftWidth: 2, borderColor: '#1e3a8a', borderBottomLeftRadius: 30, backgroundColor: ''}}>
+            <div className='flex-wrap w-full text-white font-mono md:text-lg text-base md:p-5 pt-10 mt-5 shadow-lg shadow-white justify-between items-center gap-10' style={{ borderBottomWidth: 2, borderLeftWidth: 2, borderColor: '#030405', borderBottomLeftRadius: 30, backgroundColor: '' }}>
 
-               No front-end, o<b className='text-primary-light font-mono italic '> JavaScript</b>  reina como a base para a criação de experiências ricas e interativas, em conjunto com <b className='text-primary-light font-mono'>React</b>  e <b className='text-primary-light font-mono'>Next.js</b>, que me permitem desenvolver interfaces modernas e de alta performance. Para aplicações mobile, combino a flexibilidade do <b className='text-primary-light font-mono'>React Native</b> com a eficiência do Expo, criando aplicativos que oferecem ótima usabilidade.
+               <div className='w-full'>
+                  No front-end, o<b className='text-primary-light font-mono italic '> JavaScript e Typescript</b>  reina como a base para a criação de experiências ricas e interativas, em conjunto com <b className='text-primary-light font-mono'>React</b>  e <b className='text-primary-light font-mono'>Next.js</b>, que me permitem desenvolver interfaces modernas e de alta performance. Para aplicações mobile, combino a flexibilidade do <b className='text-primary-light font-mono'>React Native</b> com a eficiência do Expo, criando aplicativos que oferecem ótima usabilidade.
 
-               <br className=''></br><br className=''></br>No back-end, o <b className='text-primary-light font-mono'>Node.js</b> é minha escolha para construir APIs robustas e quando necessárias escaláveis, enquanto ferramentas como <b className='text-primary-light font-mono'>Prisma ORM</b> e <b className='text-primary-light font-mono'>Drizzle</b> garantem uma manipulação de dados eficaz e segura. já o Firebase se destaca por permitir integrações em tempo real e autenticação confiável, essencial para muitos projetos modernos.
+                  <br className=''></br><br className=''></br>No back-end, o <b className='text-primary-light font-mono'>Node.js</b> é minha escolha para construir APIs robustas e quando necessárias escaláveis, enquanto ferramentas como <b className='text-primary-light font-mono'>Prisma ORM</b> e <b className='text-primary-light font-mono'>Drizzle</b> garantem uma manipulação de dados eficaz e segura. já o Firebase se destaca por permitir integrações em tempo real e autenticação confiável, essencial para muitos projetos modernos.
 
-               Quanto ao design e estilo, <b className='text-primary-light font-mono'>CSS</b> é a base, complementada pela agilidade do <b className='text-primary-light font-mono'>Tailwind CSS</b> e a elegância dos componentes de <b className='text-primary-light font-mono'>Shadcn-UI</b>, que ajudam a criar interfaces consistentes e atraentes.
+                  Quanto ao design e estilo, <b className='text-primary-light font-mono'>CSS</b> é a base, complementada pela agilidade do <b className='text-primary-light font-mono'>Tailwind CSS</b> e a elegância dos componentes de <b className='text-primary-light font-mono'>Shadcn-UI</b>, que ajudam a criar interfaces consistentes e atraentes.
 
-               Estas são apenas algumas das ferramentas que fazem parte do meu dia a dia. Cada projeto é único, e minha prioridade é sempre encontrar as melhores combinações para atender às suas necessidades.
-               <br className=''></br><br className='text-lg'></br>E então? Vamos transformar sua ideia em realidade com as tecnologias certas!
-               <br></br>
-              {/*  <Button 
-               size={'default'}
-               className='mt-10 rounded-md hover:bg-white'> 
-                  
-                  Acesse aqui!
-                 
-               </Button> */}
+                  Estas são apenas algumas das ferramentas que fazem parte do meu dia a dia. Cada projeto é único, e minha prioridade é sempre encontrar as melhores combinações para atender às suas necessidades.
+                  <br className=''></br><br className='text-lg'></br>E então? Vamos transformar sua ideia em realidade com as tecnologias certas!
+                  <br></br>
+               </div>
 
+               {/* <div className='w-full'>
+                  <Image 
+                     src={'/chat-cerebro.png'}
+                     alt='cerebro'
+                     width={500}
+                     height={500}
+                     sizes='100vh'
+                     quality={'90'}
+                     className='w-40 h-40'
+                  />
+               </div> */}
 
             </div>
             <h1 className='md:text-3xl text-2xl font-bold font-mono text-white text-center' style={{ marginBottom: -62, marginTop: 42 }}>Skill do dia-a-dia</h1>
@@ -107,7 +113,7 @@ export default function Tecnologias({ tecnologyItem }: TecnologiasProp) {
             ))}
 
          </div>
-         
+
       </div>
    );
 }

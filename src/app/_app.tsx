@@ -8,13 +8,13 @@ interface SEOProps {
     url?: string;
 }
 
-const SEO: React.FC<SEOProps> = ({ title, description, image = '/default-image.jpg', url = 'https://www.thesilvadev.com.br' }) => {
+const SEO: React.FC<SEOProps> = ({ title, description, image = '/logo-reduzida.png', url = 'https://www.thesilvadev.com.br' }) => {
     return (
         <Head>
             <title>{title}</title>
             <meta name="description" content={description} />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <link rel="icon" href="/favicon.ico" />
+            <link rel="icon" href="/logo-reduzida.png" />
             <meta property="og:title" content={title} />
             <meta property="og:description" content={description} />
             <meta property="og:image" content={image} />

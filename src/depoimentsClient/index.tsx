@@ -9,11 +9,12 @@ import depoiment2 from '../../public/depoiment-2.jpg'
 import depoiment3 from '../../public/depoiment-3.jpg'
 import depoiment4 from '../../public/depoiment-4.jpg'
 import { StaticImageData } from 'next/image'
+import { FaWhatsapp } from 'react-icons/fa'
 
 export interface ImageProps {
    id: number,
    image: string | StaticImageData,
-   
+
 }
 
 export interface DepoimentClientProps {
@@ -62,7 +63,7 @@ export default function DepoimentClient() {
          descricao: '"A SilvaDev foi fundada há 2 anos com o propósito de transformar ideias em soluções digitais inovadoras. Desde o início, nosso foco tem sido oferecer serviços de desenvolvimento de sites, aplicativos mobile e manutenção, sempre com qualidade, eficiência e atenção às necessidades de nossos clientes. Com dedicação e paixão pela tecnologia, construímos uma trajetória sólida, conquistando tanto clientes locais quanto internacionais."'
       }, {
          id: 2,
-         titulo: 'Seus clientes locais ou gringos?',
+         titulo: 'Seus clientes são locais ou da gringa?',
          descricao: '"Trabalho com clientes tanto locais quanto internacionais. Meu foco é atender às necessidades de cada projeto, independentemente da localização, sempre oferecendo soluções personalizadas e de alta qualidade."'
       }, {
          id: 3,
@@ -106,6 +107,10 @@ export default function DepoimentClient() {
 
    }
 
+   const whatsappNumber = '5541995825340'; // Substitua pelo número do WhatsApp
+   const message = 'Olá! Preciso de mais informações.';
+   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
 
    return (
       <div className="flex-shrink-0 w-full h-auto bg-slate-950 py-10 justify-center items-center mt-10 pt-[50px]">
@@ -140,7 +145,7 @@ export default function DepoimentClient() {
                      sizes={'100vw'}
                      className="object-cover"
                      style={{
-                        minWidth: 320,
+                        minWidth: 350, padding: 10, height: 'auto', borderRadius: 16
 
                      }}
                   />
@@ -193,13 +198,16 @@ export default function DepoimentClient() {
                      <CheckIcon size={24} color={'#1e3a8a'} />
                      <h1 className='text-primary-dark font-mono text-lg'>Entre outras mais&apos;s</h1>
                   </div>
-                  <Link href={'https://mail.google.com/mail/u/0/#inbox?compose=new'}>
-                     <Button className='mt-8' style={{ padding: 20 }}>Contate-nos</Button>
+                  <Link href={whatsappUrl}>
+
+                     <Button className='mt-8' style={{ padding: 20 }}>
+                        <FaWhatsapp />Chamar no whats
+                     </Button>
                   </Link>
                </div>
             </div>
          </div>
-         <h1 className="text-2xl md:text-3xl text-white font-mono font-bold text-center mb-6 ">Perguntas Frequentes</h1>
+         <h1 className="text-2xl md:text-3xl mb-5 text-white font-mono font-bold text-center ">Perguntas Frequentes</h1>
          {item.map((item) => (
             <div className={`flex-col w-full justify-center items-center focus:outline-none focus:ring-2 focus:ring-blue-400}`}
                key={item.id}

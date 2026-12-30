@@ -47,7 +47,7 @@ const ProjectId = ({ params }: { params: { id: string, slug: string } }) => {
             }
 
             icon={
-               <Link href={'/'}>
+               <Link href={'/todos-os-projetos'}>
                   <div className="text-white p-2 rounded-full hover:bg-white/10 transition">
                      <ArrowLeftIcon size={24} />
                   </div>
@@ -55,21 +55,23 @@ const ProjectId = ({ params }: { params: { id: string, slug: string } }) => {
             }
 
          />
-         <div className="flex flex-wrap bg-slate-950 w-full md:h-full "
+         <div className="flex flex-wrap w-full md:h-full "
             style={{
                backgroundImage: `url(${projectData?.backgroundImage})`,
-               backgroundSize: 'cover',
+               backgroundSize: 'contain',
                backgroundPosition: 'center',
-               backgroundRepeat: 'repeat'
+               backgroundRepeat: 'repeat',
+               
+   
             }}
          >
             <div className="flex pt-[140px] md:px-16 p-4 text-center">
                <p className="mt-4 md:text-sm text-[16px] text-white font-mono">{projectData.description}</p>
             </div>
 
-            <div className="flex justify-around w-full bg-black">
+            <div className="flex justify-around w-full">
 
-               <div className="md:p-10 p-0 flex-wrap md:grid md:grid-cols-2 gap-12 justify-center md:justify-center items-center mx-8 mb-2 ">
+               <div className="md:p-10 p-0 flex-wrap md:grid md:grid-cols-2 gap-12 justify-center md:justify-center items-center mx-8 mb-2 bg-black/30 rounded-2xl">
                   <Carousel
                      opts={{
                         align: "start",
